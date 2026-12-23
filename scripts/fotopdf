@@ -1,2 +1,0 @@
-#!/bin/sh
-./fop-2.12/fop/fop $1 $2

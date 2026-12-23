@@ -1,6 +1,5 @@
 (ns xml
-  (:require [clojure.data.xml :as xml]
-            [clojure.walk :as walk])
+  (:require [clojure.data.xml :as xml])
   (:import [net.sf.saxon.s9api Processor]
            [javax.xml.transform.stream StreamSource]
            [java.io File FileOutputStream]
@@ -25,9 +24,7 @@
     (.setDestination transformer serializer)
     (.transform transformer)))
 
-(def fop-factory
-  (FopFactory/newInstance
-   (.toURI (File. "."))))
+(def fop-factory (FopFactory/newInstance (.toURI (File. "."))))
 
 (defn fo->pdf [fo-file-name pdf-file-name]
   (with-open [output (FileOutputStream. pdf-file-name)]

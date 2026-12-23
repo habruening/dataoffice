@@ -1,2 +1,0 @@
-#!/bin/sh
-java -jar /opt/homebrew/opt/saxon-b/share/saxon-b/saxon9.jar -xsl:$(dirname $0)/xmltofo.xslt -s:$1 -o:$2
