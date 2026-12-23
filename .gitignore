@@ -2,3 +2,5 @@
 .cpcache
 .lsp
 .portal
+.calva
+.nrepl-port
