@@ -24,5 +24,5 @@
   (-> "scripts/xmltofo.edn" slurp clojure.edn/read-string 
       (xml/hiccup->xml-file "examples/Brief/xmltofo.edn.xslt"))
 
-  (xml/transform-xml "examples/Brief/Brief.edn.xml" "scripts/xmltofo.edn.xslt" "examples/Brief/Brief.edn.fo")
+  (xml/transform-xml "examples/Brief/Brief.edn.xml" "examples/Brief/xmltofo.edn.xslt" "examples/Brief/Brief.edn.fo")
   (xml/fo->pdf "examples/Brief/Brief.edn.fo" "examples/Brief/Brief.pdf"))
