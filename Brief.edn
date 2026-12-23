@@ -1,0 +1,42 @@
+[:letter
+ [:recipient 
+  [:line "Peter Huwald"]
+  [:line "Linusstraße 12"] 
+  [:line "57532 Bad Oyenhausen"]]
+ [:subject "Informationen zu Linux"]
+ [:salutation "Sehr geehrter Herr Huwald,"]
+ [:content
+  [:para "Das modular aufgebaute Betriebssystem wird von Softwareentwicklern auf der ganzen 
+          Welt weiterentwickelt, die an den verschiedenen Projekten mitarbeiten. An der Entwicklung 
+          sind Unternehmen, Nonprofit-Organisationen und viele Freiwillige beteiligt. Beim Gebrauch 
+          auf Computern kommen meist sogenannte Linux-Distributionen
+          zum Einsatz. Eine Distribution fasst den Linux-Kernel mit verschiedener Software zu einem
+          Betriebssystem zusammen, das für die Endnutzung geeignet ist. Dabei passen viele Distributoren
+          und versierte Benutzer die Software an ihre eigenen Zwecke an."]
+  [:para "Wir machen mal eine Rchnung. Es sei dafür " (def x 3) [:mathml [:mi "a"] [:mo "="] [:mi (eval x)]] ". "
+   "Damit haben wir eine Variable x mit dem Wert " (eval x) " definiert. Wir können nun mit x rechnen. Zum
+    Beispiel können wir das Quadrat bestimmen. Es ist "
+   [:mathml [:msup [:mi "a"] [:mn "2"]] [:mo "="] [:mi (eval (* x x))]] "."]
+  [:para
+   (def from 7) (def to 15)
+   "Wir schauen uns mal die Quadratzahlen von " (eval from) " bis " (eval to) " an. "
+   (def squares (for [i (range from to)] (* i i)))
+   "Es sind " (eval (interpose ", " squares)) ". "
+   "Davon sind " (eval (->> squares (filter even?) count)) " gerade. "
+   "Die ungeraden Zahlen sind " (eval (->> squares (filter odd?) (interpose ", "))) ". "
+   (def sum-of-squares (reduce + squares))
+   "Die Wurzel der Quersumme ist " [:mathml
+                                    [:msqrt (eval (->> squares 
+                                                       (map (partial vector :mn))
+                                                       (interpose [:mo "+"])))]
+                                    [:mo "="] [:msqrt [:mn (eval sum-of-squares)]]
+                                    [:mo "="] [:mn (eval (clojure.math/sqrt sum-of-squares))]] "."]
+  [:para "Linux wird vielfältig und umfassend eingesetzt, beispielsweise auf Arbeitsplatzrechnern, 
+          Servern, Mobiltelefonen, Routern,[2][3] Notebooks, Embedded Systems, Multimedia-Endgeräten und 
+          Supercomputern.[4] Dabei wird Linux unterschiedlich häufig genutzt: So ist Linux im 
+          Server-Markt wie auch im mobilen Bereich eine feste Größe, während es auf dem Desktop und 
+          Laptops eine geringe Rolle spielt. Im November 2023 war es in Deutschland auf ca. 2,8 % der 
+          Desktop-Systeme installiert[5] und erreichte Anfang 2024 erstmals eine weltweite Verbreitung 
+          von über 4 %.[6][7]."]
+  [:para "Mit freundlichen Grüßen"]]
+ [:signature "U. Schultz"]]‚
